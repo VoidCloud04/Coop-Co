@@ -48,11 +48,7 @@ function DefaultDataObject() {
             
         },
         ascension: {
-            harvesters: new Array(), // {level: 0, timeRemaining: 0}
-            artifacts: new Array(), // {unlocked: bool, count: Decimal}
-            gems: new Array(), // {unlocked: bool, count: Decimal}
-            loadouts: new Array(), // {index: -1, gems: Array(3).fill(-1)}
-            activeLoadout: new Array() // {index -1, gems: Array(3).fill(-1)}
+            harvesterChallengeActive: false,
         },
         automation: {
             commonAutomatorActive: new Array(3).fill(false),

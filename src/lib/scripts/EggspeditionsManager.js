@@ -51,10 +51,10 @@ export const planets = [
         imgSrc: "Images/planet2.png",
         eggName: "Time",
         eggImgSrc: "Images/Eggs/time.png",
-        baseEggValue: Decimal.dZero,
+        baseEggValue: new Decimal(1e3),
         bonusName: "Egg Laying Rate",
         goalName: "Eggs",
-        goalValues: [],
+        goalValues: [new Decimal (1e4), new Decimal(1e6), new Decimal(1e8)],
         extraData: {
             ventDecreasePct: 0.45,
             temporalFluxProductionScaling: 1.5, // Logarithmically Scales based on the amount of Eggs Total, Gets faster the further along you are.
@@ -91,9 +91,10 @@ export const planets = [
         imgSrc: "Images/planet3.png",
         eggName: "Peace",
         eggImgSrc: "Images/Eggs/peace.png",
+        baseEggValue: new Decimal(0.001),
         bonusName: "Enlightenment Egg Value",
-        goalName: "",
-        goalValues: [],
+        goalName: "Chickens",
+        goalValues: [new Decimal(1e3), new Decimal(1e4), new Decimal(1e5)],
         extraData: {},
         research: [
             {
@@ -127,9 +128,10 @@ export const planets = [
         imgSrc: "Images/planet4.png",
         eggName: "Abyss",
         eggImgSrc: "Images/Eggs/abyss.png",
+        baseEggValue: new Decimal(1e3),
         bonusName: "Chicken Gain",
         goalName: "Chickens",
-        goalValues: [],
+        goalValues: [new Decimal(1e3), new Decimal(1e4), new Decimal(5e4)],
         extraData: {},
         research: [
             {
@@ -163,9 +165,10 @@ export const planets = [
         imgSrc: "Images/planet5.png",
         eggName: "Lava",
         eggImgSrc: "Images/Eggs/lava.png",
+        baseEggValue: Decimal.dZero,
         bonusName: "Research Discount",
         goalName: "Stock Value",
-        goalValues: [],
+        goalValues: [new Decimal(1e6), new Decimal(1e8), new Decimal(1e9)],
         extraData: {},
         research: [
             {
@@ -199,9 +202,10 @@ export const planets = [
         imgSrc: "Images/planet6.png",
         eggName: "Radiant",
         eggImgSrc: "Images/Eggs/radiant.png",
+        baseEggValue: new Decimal(1e3),
         bonusName: "Soul Egg Gain",
-        goalName: "Orb Size",
-        goalValues: [],
+        goalName: "Orb Volume",
+        goalValues: [new Decimal(100), new Decimal(1e3), new Decimal(1e4)],
         extraData: {},
         research: [
             {

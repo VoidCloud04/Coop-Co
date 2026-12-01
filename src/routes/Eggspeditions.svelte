@@ -58,7 +58,7 @@
         {/if}
     </div>
 </div>
-<button class="button-blue" onclick={() => {gameState.data.indexValues.currentPlanet = 1}}>Debug Button to Activate Planet</button>
+<button class="button-blue" onclick={() => {gameState.data.indexValues.currentPlanet = 2}}>Debug Button to Activate Planet</button>
 <button class="button-blue" onclick={() => {gameState.data.indexValues.currentPlanet = -1}}>Debug Button to Disable Planet</button>
 <style lang="scss">
     @use '$lib/styles/variables' as *;
