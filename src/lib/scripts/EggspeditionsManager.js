@@ -326,6 +326,24 @@ export function purchaseGenerator(index) {
     gameState.data.eggspeditions.generatorLevels[index] = info.newLevel
 }
 
+export function getVentDecreasePct() {
+    const liquidCooledVents = gameState.data.eggspeditions.planetResearch?.[1] ?? 0
+    const baseVentDecreasePct = planets[1].extraData.ventDecreasePct
+    return baseVentDecreasePct + (liquidCooledVents >= 1 ? 0.15 : 0)
+}
+
+export function ventTemporalFlux() {
+    const eggspeditions = gameState.data.eggspeditions
+    if(eggspeditions.ventChargesRemaining <= 0) return
+    if(eggspeditions.temporalFluxLevel.lte(0)) return
+
+    eggspeditions.temporalFluxLevel = Decimal.max(
+        Decimal.dZero,
+        eggspeditions.temporalFluxLevel.times(Decimal.dOne.sub(getVentDecreasePct()))
+    )
+    eggspeditions.ventChargesRemaining -= 1
+}
+
 export function journeyToPlanet(index) {
 
 }
