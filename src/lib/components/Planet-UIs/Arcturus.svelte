@@ -1,7 +1,15 @@
 <script>
-    import { gameState } from "$lib/scripts/DataManager.svelte";
-    import { planets } from "$lib/scripts/EggspeditionsManager";
+    import { buyAmountLabels, gameState, updateBA } from "$lib/scripts/DataManager.svelte";
+    import { getGeneratorInfo, planets, purchaseGenerator } from "$lib/scripts/EggspeditionsManager";
+    import { format, formatPrefix } from "$lib/scripts/Utilities";
     import Chip from "../Chip.svelte";
+
+    let data = $derived(gameState.data)
+    let arcturusBaseData = $derived(planets[0].extraData)
+    let arcturusData = $derived(data.eggspeditions.planets[0])
+    let generatorInfo = $derived.by(() =>
+        arcturusBaseData.generatorBaseCost.map((_, i) => getGeneratorInfo(i))
+    )
 </script>
 
 <h1>Arcturus Moment</h1>
@@ -11,22 +19,27 @@
         <Chip content="Production Rate: +1.00/s" color="green" />
     </div>
     <div class="flexCol">
-        <h4>Generators</h4>
         <div class="flexRow">
-            <div class="flexCol bordered">
-                <p>Generator 1</p>
-                <p>Power Output: 1.00 kW/s</p>
-                <p>Burn Rate: 1.00 => 2.00 Eggs/s</p>
-                <p>Upgrade Cost: $1.00</p>
-                <p>Maintenance Cost: $1.00/s</p>
-                <button>Upgrade Generator: $1.00e3</button>
-            </div>
-            <div>
-                Generator 2
-            </div>
-            <div>
-                Generator 3
-            </div>
+            <h4>Generators</h4>
+            <button onclick={() => {updateBA(2)}}>Buy Amount: {buyAmountLabels[data.settings.buyAmounts[2]]}</button>
+        </div>
+        <div class="flexRow" style="gap: 0.25vw;">
+            {#each generatorInfo as info, i}
+                <div class="flexCol bordered yellow">
+                    <p>Generator {i+1}</p>
+                    {#if arcturusData.completedLevel >= i}
+                        <Chip color="yellow" content="Output: +{formatPrefix(info.output,'W')}/s => +{formatPrefix(info.nextOutput,'W')}/s" />
+                        <Chip color="blue" content="Burning: {format(info.burnRate)}/s => {format(info.nextBurnRate)}/s"/>
+                        <Chip color="red" content="Maintenance Cost: ${format(info.maintenanceCost)}/s => ${format(info.nextMaintenanceCost)}/s" />
+                        <button
+                            class={info.buyCount <= 0 ? 'button-red' : info.buyCount < info.requestedCount ? 'button-yellow' : 'button-green'}
+                            onclick={() => {purchaseGenerator(i)}}
+                        >Upgrade Generator: ${format(info.cost)}</button>
+                    {:else}
+                        <Chip color="red" content="Locked Needs Higher Level"/>
+                    {/if}
+                </div>
+            {/each}
         </div>
         
     </div>
@@ -42,8 +55,13 @@
     .bordered {
         border: $borderWidth solid $white;
         border-radius: $borderRadius;
+
     }
     
+    .yellow {
+        border-color: $yellow;
+    }
+
     .flexCol {
         align-items: center;
     }

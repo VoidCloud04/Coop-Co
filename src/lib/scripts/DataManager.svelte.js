@@ -27,7 +27,6 @@ function DefaultDataObject() {
             unlockedContracts: false,
             unlockedEggspeditions: false,
             unlockedEgg: new Array(eggs.length).fill(false),
-            planets: new Array(planets.length), // Not Decided new Structure Yet Likely change from this to fit a different style for each planet
             unlockedPlanet: new Array(planets.length).fill(false),
         },
         contracts: {
@@ -38,8 +37,14 @@ function DefaultDataObject() {
             rerollCooldown: 0
         },
         eggspeditions: {
+            planets: new Array(planets.length).fill(new Object({
+                completedLevel: 0,
+                completedHarvesterLevel: 0,
+            })),
             planetResearch: null, // Size is set when a planet is journeyed to
-            generatorLevels: new Array(planets[0].extraData.generatorBaseCost.length).fill(Decimal.dZero) // Arcturus Generator Levels
+            generatorLevels: new Array(planets[0].extraData.generatorBaseCost.length).fill(Decimal.dZero), // Arcturus Generator Levels
+            temporalFluxLevel: Decimal.dZero, // Value for Ravnar between 0-100 affects egg production and chicken production inversely
+            ventChargesRemaining: 3, // Value for Ravnar between 3-0 allows for 45% reduction in current temporal flux level
             
         },
         ascension: {

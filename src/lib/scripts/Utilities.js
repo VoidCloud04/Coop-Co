@@ -57,15 +57,15 @@ export function formatPrefix(value,unit,shortened=true) {
         new Decimal(1e15),new Decimal(1e18),new Decimal(1e21),new Decimal(1e24),new Decimal(1e27),new Decimal(1e30)]
     let index = -1;
     for(let i = prefixes.length - 1; i > -1; i--) {
-        if(a.divide(amts[i]).gte(Decimal.dOne)) {
+        if(value.divide(amts[i]).gte(Decimal.dOne)) {
             index = i;
             break;
         }
     }
     if(index === -1) {
-        return `${format(a)} ${b}`
+        return `${format(value)} ${unit}`
     }
     else {
-        return `${format(a.divide(amts[index]))} ${shortened ? prefixes[index] : prefixesLong[index]}${b}`
+        return `${format(value.divide(amts[index]))} ${shortened ? prefixes[index] : prefixesLong[index]}${unit}`
     }
 }

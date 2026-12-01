@@ -41,7 +41,7 @@
         <Chip color="green" content="{planets[selectIndex].bonusName} x0.00" />
         
 
-        {#if data.progression.unlockedPlanet[selectIndex]}
+        {#if data.progression.unlockedPlanet[selectIndex] && data.eggspeditions.planets[selectIndex].completedLevel < 3}
             <button class={"button-green"}>Travel to {planets[selectIndex].name}</button>
         {:else}
             <Chip color={"red"} content="Discovery Cost: {format(calculateDiscoveryCost())} Soul Eggs" />
@@ -54,11 +54,11 @@
             <button class={"button-red"}>Infrastructure Permit Required</button>
         {/if}
         {:else}
-        <h3>No Planet Selected</h3>
+            <h3>No Planet Selected</h3>
         {/if}
     </div>
 </div>
-<button class="button-blue" onclick={() => {gameState.data.indexValues.currentPlanet = 0}}>Debug Button to Activate Planet</button>
+<button class="button-blue" onclick={() => {gameState.data.indexValues.currentPlanet = 1}}>Debug Button to Activate Planet</button>
 <button class="button-blue" onclick={() => {gameState.data.indexValues.currentPlanet = -1}}>Debug Button to Disable Planet</button>
 <style lang="scss">
     @use '$lib/styles/variables' as *;

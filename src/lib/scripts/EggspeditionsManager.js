@@ -7,15 +7,17 @@ export const planets = [
         imgSrc: "Images/planet1.png",
         eggName: "Dark Energy",
         eggImgSrc: "Images/Eggs/darkenergy.png",
+        baseEggValue: Decimal.dZero,
         bonusName: "Egg Value",
-        bonusValues: [],
+        goalName: "Watt Output",
+        goalValues: [new Decimal(100), new Decimal(1e3), new Decimal(1e4)],
         extraData: {
-            generatorBaseCost: [],
-            generatorBaseMaintenanceRate: [],
-            generatorBaseBurnRate: [],
+            generatorBaseCost: [(level = gameState.data.eggspeditions.generatorLevels[0]) => {return new Decimal(level).gt(Decimal.dZero) ? Decimal.dOne : Decimal.dZero}, new Decimal(100), new Decimal(1e3)],
+            generatorBaseMaintenanceRate: [new Decimal(0.5), new Decimal(10), new Decimal(100)],
+            generatorBaseBurnRate: [Decimal.dOne, new Decimal(10), new Decimal(100)],
             generatorBaseOutputRate: [Decimal.dOne,new Decimal(1e3),new Decimal(1e6)], // In Watts
-            generatorCostScale: new Decimal(1),
-            wattToMoneyValue: new Decimal(1)
+            generatorCostScale: new Decimal(0.25),
+            wattToMoneyValue: new Decimal(20)
         },
         research: [
             {
@@ -49,9 +51,40 @@ export const planets = [
         imgSrc: "Images/planet2.png",
         eggName: "Time",
         eggImgSrc: "Images/Eggs/time.png",
+        baseEggValue: Decimal.dZero,
         bonusName: "Egg Laying Rate",
-        bonusValues: [],
-        extraData: {},
+        goalName: "Eggs",
+        goalValues: [],
+        extraData: {
+            ventDecreasePct: 0.45,
+            temporalFluxProductionScaling: 1.5, // Logarithmically Scales based on the amount of Eggs Total, Gets faster the further along you are.
+        },
+        research: [
+            {
+                title: 'Temporal Salesmen',
+                description: 'Sending Salesmen back in time and to the future simelutaneously produces 2x the revenue',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+            {
+                title: 'Liquid Cooled Vents',
+                description: '+15% Flux Vent Capacity',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+            {
+                title: 'Tachyon Distortion',
+                description: 'Flux buildup is slowed down by Stealing Tachyon Eggs from another timeline',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+        ]
     },
         {
         name: "Xylok",
@@ -59,8 +92,35 @@ export const planets = [
         eggName: "Peace",
         eggImgSrc: "Images/Eggs/peace.png",
         bonusName: "Enlightenment Egg Value",
-        bonusValues: [],
+        goalName: "",
+        goalValues: [],
         extraData: {},
+        research: [
+            {
+                title: 'High Voltage Transmission Lines',
+                description: 'x3 Value for Watt to $$$ conversion',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+            {
+                title: 'High Voltage Transmission Lines',
+                description: 'x3 Value for Watt to $$$ conversion',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+            {
+                title: 'High Voltage Transmission Lines',
+                description: 'x3 Value for Watt to $$$ conversion',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+        ]
     },
     {
         name: "Triton",
@@ -68,8 +128,35 @@ export const planets = [
         eggName: "Abyss",
         eggImgSrc: "Images/Eggs/abyss.png",
         bonusName: "Chicken Gain",
-        bonusValues: [],
+        goalName: "Chickens",
+        goalValues: [],
         extraData: {},
+        research: [
+            {
+                title: 'High Voltage Transmission Lines',
+                description: 'x3 Value for Watt to $$$ conversion',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+            {
+                title: 'High Voltage Transmission Lines',
+                description: 'x3 Value for Watt to $$$ conversion',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+            {
+                title: 'High Voltage Transmission Lines',
+                description: 'x3 Value for Watt to $$$ conversion',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+        ]
     },
     {
         name: "Hereth",
@@ -77,8 +164,35 @@ export const planets = [
         eggName: "Lava",
         eggImgSrc: "Images/Eggs/lava.png",
         bonusName: "Research Discount",
-        bonusValues: [],
+        goalName: "Stock Value",
+        goalValues: [],
         extraData: {},
+        research: [
+            {
+                title: 'High Voltage Transmission Lines',
+                description: 'x3 Value for Watt to $$$ conversion',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+            {
+                title: 'High Voltage Transmission Lines',
+                description: 'x3 Value for Watt to $$$ conversion',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+            {
+                title: 'High Voltage Transmission Lines',
+                description: 'x3 Value for Watt to $$$ conversion',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+        ]
     },
     {
         name: "Malak",
@@ -86,8 +200,35 @@ export const planets = [
         eggName: "Radiant",
         eggImgSrc: "Images/Eggs/radiant.png",
         bonusName: "Soul Egg Gain",
-        bonusValues: [],
+        goalName: "Orb Size",
+        goalValues: [],
         extraData: {},
+        research: [
+            {
+                title: 'High Voltage Transmission Lines',
+                description: 'x3 Value for Watt to $$$ conversion',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+            {
+                title: 'High Voltage Transmission Lines',
+                description: 'x3 Value for Watt to $$$ conversion',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+            {
+                title: 'High Voltage Transmission Lines',
+                description: 'x3 Value for Watt to $$$ conversion',
+                tier: 0,
+                baseCost: new Decimal(0.5),
+                costScale: new Decimal(1.15),
+                maxLevels: 1
+            },
+        ]
     },
 ]
 
@@ -112,6 +253,77 @@ export function discoverPlanet(index) {
 
     gameState.data.progression.unlockedPlanet[index] = true
     gameState.data.currency.soulEggs = gameState.data.currency.soulEggs.minus(discoveryCost)
+}
+
+const GENERATOR_BUY_AMOUNTS = [1, 5, 10, 20, Infinity]
+const MAX_GENERATOR_BUY_COUNT = 1e5
+const arcturusGeneratorData = planets[0].extraData
+
+function generatorCostAtLevel(index, level) {
+    const baseCost = arcturusGeneratorData.generatorBaseCost[index]
+    const base = new Decimal(typeof baseCost === 'function' ? baseCost(level) : baseCost)
+    const scale = Decimal.dOne.add(arcturusGeneratorData.generatorCostScale)
+    return base.times(Decimal.pow(scale, level))
+}
+
+function generatorTotalCost(index, level, count) {
+    let total = Decimal.dZero
+    for(let i = 0; i < count; i++) {
+        total = total.plus(generatorCostAtLevel(index, level + i))
+    }
+    return total
+}
+
+function maxGeneratorBuyCount(index, level, money) {
+    let count = 0
+    let total = Decimal.dZero
+    while(count < MAX_GENERATOR_BUY_COUNT) {
+        const nextCost = generatorCostAtLevel(index, level + count)
+        if(total.plus(nextCost).gt(money)) break
+        total = total.plus(nextCost)
+        count++
+    }
+    return count
+}
+
+export function getGeneratorInfo(index) {
+    const data = gameState.data
+    const level = new Decimal(data.eggspeditions.generatorLevels[index] ?? Decimal.dZero)
+    const numericLevel = level.toNumber()
+    const money = new Decimal(data.currency.money ?? Decimal.dZero)
+    const buyAmount = GENERATOR_BUY_AMOUNTS[data.settings.buyAmounts[2] ?? 0] ?? 1
+    const maxBuyCount = maxGeneratorBuyCount(index, numericLevel, money)
+    const buyCount = Math.min(buyAmount, maxBuyCount)
+    const requestedCount = buyAmount === Infinity ? maxBuyCount : buyAmount
+    const newLevel = level.plus(buyCount)
+
+    const outputRate = arcturusGeneratorData.generatorBaseOutputRate[index]
+    const burnRate = arcturusGeneratorData.generatorBaseBurnRate[index]
+    const maintenanceRate = arcturusGeneratorData.generatorBaseMaintenanceRate[index]
+
+    return {
+        level,
+        newLevel,
+        nextCost: generatorCostAtLevel(index, numericLevel),
+        cost: generatorTotalCost(index, numericLevel, requestedCount),
+        buyCount,
+        requestedCount,
+        charge: generatorTotalCost(index, numericLevel, buyCount),
+        output: outputRate.times(level),
+        nextOutput: outputRate.times(newLevel),
+        burnRate: burnRate.times(level),
+        nextBurnRate: burnRate.times(newLevel),
+        maintenanceCost: maintenanceRate.times(level),
+        nextMaintenanceCost: maintenanceRate.times(newLevel)
+    }
+}
+
+export function purchaseGenerator(index) {
+    const info = getGeneratorInfo(index)
+    if(info.buyCount <= 0) return
+
+    gameState.data.currency.money = gameState.data.currency.money.minus(info.charge)
+    gameState.data.eggspeditions.generatorLevels[index] = info.newLevel
 }
 
 export function journeyToPlanet(index) {
